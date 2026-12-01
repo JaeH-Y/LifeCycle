@@ -1,13 +1,9 @@
 package com.lifecycle.life_cycle.member.entity;
 
 import com.lifecycle.life_cycle.common.ModifiedEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.Table;
+import com.lifecycle.life_cycle.member.enums.StatusEnums;
+import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -16,7 +12,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "member")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
@@ -33,10 +28,11 @@ public class Member extends ModifiedEntity {
     @Column(nullable = false)
     private String password;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private String status;
+    private StatusEnums status;
 
-    @Column(name = "password_changed_at", nullable = false)
+    @Column(nullable = false)
     private LocalDateTime passwordChangedAt;
 
     @PrePersist
@@ -51,7 +47,7 @@ public class Member extends ModifiedEntity {
         this.passwordChangedAt = LocalDateTime.now();
     }
 
-    public void changeStatus(String status) {
+    public void changeStatus(StatusEnums status) {
         this.status = status;
     }
 }

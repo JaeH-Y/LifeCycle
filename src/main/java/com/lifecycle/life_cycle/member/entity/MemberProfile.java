@@ -39,9 +39,7 @@ public class MemberProfile {
 
     private Boolean gender;
 
-    @Column(name = "phone_number")
     private String phoneNumber;
 
-    @Column(name = "mail_address")
     private String mailAddress;
 }

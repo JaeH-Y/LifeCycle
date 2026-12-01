@@ -19,7 +19,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "item")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
@@ -43,15 +42,11 @@ public class Item extends ModifiedEntity {
 
     private String manufacturer;
 
-    @Column(name = "model_name")
     private String modelName;
 
-    @Column(name = "purchase_date")
     private LocalDateTime purchaseDate;
 
-    @Column(name = "purchase_price")
     private Long purchasePrice;
 
-    @Column(name = "attribute_path")
     private String attributePath;
 }

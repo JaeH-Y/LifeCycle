@@ -17,8 +17,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "item_category", uniqueConstraints = {
-        @UniqueConstraint(name = "item_category_unique_0", columnNames = {"parent_id", "category_name"})
+@Table(uniqueConstraints = {
+    @UniqueConstraint(name = "item_category_unique_0", columnNames = {"parent_id", "category_name"})
 })
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -30,10 +30,10 @@ public class ItemCategory {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "category_depth", nullable = false)
+    @Column(nullable = false)
     private Long categoryDepth;
 
-    @Column(name = "category_name", nullable = false)
+    @Column(nullable = false)
     private String categoryName;
 
     @ManyToOne(fetch = FetchType.LAZY)

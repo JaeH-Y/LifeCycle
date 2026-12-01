@@ -19,7 +19,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "member_authority")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
@@ -31,14 +30,13 @@ public class MemberAuthority extends CreatedEntity {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "authority_id", nullable = false)
+    @JoinColumn(nullable = false)
     private Authority authority;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "member_id", nullable = false)
+    @JoinColumn(nullable = false)
     private Member member;
 
-    @Column(name = "modified_at")
     private LocalDateTime modifiedAt;
 
     public void changeAuthority(Authority authority) {

@@ -33,5 +33,5 @@ public class MemberShare extends CreatedEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "grant_id", nullable = false)
-    private Member grantee;
+    private Member grant;
 }
