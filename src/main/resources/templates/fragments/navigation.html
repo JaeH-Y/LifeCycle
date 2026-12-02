@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"><body>
+<aside class="sidebar" id="app-sidebar" th:fragment="sidebar(active)" aria-label="주 메뉴">
+    <a class="brand" th:href="@{/}"><span class="brand-mark">c<span>c</span></span><span>싸이클케어<small>CYCLECARE</small></span></a>
+    <button class="icon-button sidebar-close" type="button" data-nav-toggle aria-label="메뉴 닫기"><span aria-hidden="true">×</span></button>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="primary-nav">
+        <a th:href="@{/}" th:classappend="${active == 'home'} ? 'is-active'" th:attr="aria-current=${active == 'home' ? 'page' : null}"><svg class="icon"><use th:href="@{/images/icons.svg#home}"></use></svg>홈</a>
+        <a th:href="@{/dashboard}" th:classappend="${active == 'dashboard'} ? 'is-active'" th:attr="aria-current=${active == 'dashboard' ? 'page' : null}"><svg class="icon"><use th:href="@{/images/icons.svg#grid}"></use></svg>통합 대시보드</a>
+        <a th:href="@{/parts}" th:classappend="${active == 'parts'} ? 'is-active'" th:attr="aria-current=${active == 'parts' ? 'page' : null}"><svg class="icon"><use th:href="@{/images/icons.svg#list}"></use></svg>교체 주기 일괄 조회</a>
+        <a th:href="@{/history}" th:classappend="${active == 'history'} ? 'is-active'" th:attr="aria-current=${active == 'history' ? 'page' : null}"><svg class="icon"><use th:href="@{/images/icons.svg#history}"></use></svg>교체 이력</a>
+        <a th:href="@{/items/new}" th:classappend="${active == 'register'} ? 'is-active'" th:attr="aria-current=${active == 'register' ? 'page' : null}"><svg class="icon"><use th:href="@{/images/icons.svg#plus}"></use></svg>물품 등록</a>
+    </nav>
+    <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="eyebrow">A LITTLE CARE, EVERY DAY</span><strong>잘 관리하면,<br>더 오래 쓸 수 있어요.</strong><p>작은 관리 습관을 함께 만들어가요.</p></div>
+        <a class="account-link" th:href="@{/my-page}" th:attr="aria-current=${active == 'my-page' ? 'page' : null}"><span class="avatar" th:text="${not #strings.isEmpty(memberName) ? #strings.substring(memberName, 0, 1) : '나'}">나</span><span><strong th:text="${memberName ?: '나의 계정'}">나의 계정</strong><small>마이페이지 · 설정</small></span><svg class="icon"><use th:href="@{/images/icons.svg#settings}"></use></svg></a>
+    </div>
+</aside>
+<header class="topbar" th:fragment="header(title)">
+    <div class="breadcrumb"><button class="icon-button menu-toggle" type="button" data-nav-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="메뉴 열기"><svg class="icon"><use th:href="@{/images/icons.svg#menu}"></use></svg></button><span>내 워크스페이스</span><span class="breadcrumb-divider">/</span><strong th:text="${title}">홈</strong></div>
+    <div class="topbar-actions"><span class="workspace-label">MY LIFE, BETTER CARED FOR</span><a class="icon-button" th:href="@{/parts(status='due')}" aria-label="교체 예정 물품 확인"><svg class="icon"><use th:href="@{/images/icons.svg#bell}"></use></svg></a><a class="avatar avatar-small" th:href="@{/my-page}" aria-label="마이페이지">나</a></div>
+</header>
+</body></html>

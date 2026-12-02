@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(title, active, content, pageStyles, pageScripts)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#4255d4">
+    <title th:text="${title} + ' · 싸이클케어'">싸이클케어</title>
+    <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+    <th:block th:replace="${pageStyles}"></th:block>
+</head>
+<body>
+<a class="skip-link" href="#main-content">본문 바로가기</a>
+<div class="app-shell">
+    <aside th:replace="~{fragments/navigation :: sidebar(${active})}"></aside>
+    <div class="workspace">
+        <header th:replace="~{fragments/navigation :: header(${title})}"></header>
+        <main id="main-content" class="page-content" tabindex="-1">
+            <th:block th:replace="${content}"></th:block>
+        </main>
+        <footer class="app-footer"><span>CycleCare</span> 소중한 물건과 더 오래 함께.</footer>
+    </div>
+</div>
+<script defer th:src="@{/js/common/layout.js}"></script>
+<th:block th:replace="${pageScripts}"></th:block>
+</body>
+</html>

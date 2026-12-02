@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/default :: layout('물품 등록', 'register', ~{::content}, ~{::pageStyles}, ~{::pageScripts})}">
+<head><th:block th:fragment="pageStyles"><link rel="stylesheet" th:href="@{/css/pages/item-form.css}"></th:block><th:block th:fragment="pageScripts"><script defer th:src="@{/js/pages/item-form.js}"></script></th:block></head>
+<body><th:block th:fragment="content">
+<section class="page-heading"><div><p class="eyebrow">ADD TO YOUR CARE</p><h1>새로운 관리를 시작해요.</h1><p class="muted">물품과 소모품 정보를 등록하면 다음 교체 시기를 확인할 수 있어요.</p></div></section>
+<div class="form-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+<form id="item-form" method="post" th:action="@{/items}">
+<div class="split-layout"><div class="stack">
+<section class="panel panel-padding"><div class="section-heading"><h2>물품 기본 정보</h2><span class="badge badge-blue">STEP 01</span></div><div class="field-grid">
+<div><label for="category">카테고리</label><select id="category" name="category" required><option value="">카테고리를 선택하세요</option><option th:each="category : ${ {'자동차','이륜차','냉장고','정수기','공기청정기','에어컨','로봇청소기','세탁기','자전거','안마의자','기타'} }" th:value="${category}" th:text="${category}" th:selected="${param.category != null and param.category[0] == category}">자동차</option></select></div>
+<div><label for="item-name">모델명 / 물품 이름</label><input id="item-name" name="name" required maxlength="100" placeholder="예: 올 뉴 쏘렌토"></div>
+<div><label for="location">위치 / 식별 정보 <span class="muted">(선택)</span></label><input id="location" name="location" maxlength="100" placeholder="예: 거실, 12가 3456"></div>
+<div><label for="purchase-date">구입일 <span class="muted">(선택)</span></label><input type="date" name="purchaseDate" id="purchase-date"></div>
+<div class="field-full"><label for="item-memo">메모 <span class="muted">(선택)</span></label><textarea id="item-memo" name="memo" rows="2" maxlength="1000" placeholder="관리할 때 참고할 내용을 남겨주세요."></textarea></div>
+</div></section>
+<section><div class="section-heading"><h2>소모품 / 부품 설정 <span class="count" id="part-count" aria-live="polite">1</span></h2><span class="meta">필요한 항목만 자유롭게 등록하세요.</span></div><div class="stack" id="parts-container">
+<fieldset class="panel panel-padding part-fieldset" data-part><legend class="sr-only">소모품 1</legend><div class="section-heading"><h3 data-part-heading>소모품 1</h3><button type="button" class="icon-button" data-remove-part aria-label="소모품 1 삭제">×</button></div><div class="field-grid">
+<div class="field-full"><label for="part-0-name">소모품 이름</label><input id="part-0-name" name="parts[0].name" data-field="name" required maxlength="100" placeholder="예: 엔진오일 및 필터"></div>
+<div><label for="part-0-lastReplacedAt">최근 교체일</label><input id="part-0-lastReplacedAt" type="date" name="parts[0].lastReplacedAt" data-field="lastReplacedAt" required></div>
+<div><label for="part-0-cost">구입 / 교체 비용 (원)</label><input id="part-0-cost" type="number" name="parts[0].cost" data-field="cost" min="0" max="999999999" step="1" placeholder="예: 65000"></div>
+<div><label for="part-0-cycle">교체 주기</label><input id="part-0-cycle" type="number" name="parts[0].cycle" data-field="cycle" min="1" max="1000000" step="1" required placeholder="예: 8000"></div>
+<div><label for="part-0-unit">주기 단위</label><select id="part-0-unit" name="parts[0].unit" data-field="unit"><option value="MONTH">개월</option><option value="DAY">일</option><option value="KM">km (주행거리)</option><option value="LITER">L (소비량)</option></select></div>
+</div></fieldset></div><button type="button" class="add-part" id="add-part"><svg th:replace="~{fragments/components :: icon('plus')}"></svg>소모품 / 부품 추가하기</button></section>
+</div><aside class="panel panel-padding registration-guide"><span class="guide-icon"><svg th:replace="~{fragments/components :: icon('bulb')}"></svg></span><h2>작은 정보부터<br>차근차근 등록하세요.</h2><p>물품 이름과 소모품 교체 주기만 알고 있어도 관리를 시작할 수 있어요.</p><hr><h3>등록 전에 확인해 주세요</h3><ul><li>교체 주기는 제품 설명서를 참고해 주세요.</li><li>주행거리·소비량 단위는 사용량에 따른 관리에 활용돼요.</li><li>실제 사용 환경에 따라 관리 시점은 달라질 수 있어요.</li></ul><div class="notice">입력한 내용은 등록 버튼을 누르면 서버에 전송됩니다.</div></aside></div>
+<div class="form-actions"><a class="button button-outline" th:href="@{/}">취소</a><button type="submit" class="button button-primary"><svg th:replace="~{fragments/components :: icon('check')}"></svg>물품 및 소모품 등록</button></div>
+</form>
+</th:block></body></html>

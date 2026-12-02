@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"><body>
+<svg th:fragment="icon(name)" class="icon" aria-hidden="true"><use th:href="@{'/images/icons.svg#' + ${name}}"></use></svg>
+<article th:fragment="itemCard(id, category, name, location, part, status, days, progress, usage)"
+         class="item-card panel" th:attr="data-category=${category},data-search=${name + ' ' + category + ' ' + part}">
+    <div class="item-card-heading"><span class="item-icon"><svg th:replace="~{fragments/components :: icon(${category == '자동차' ? 'car' : 'appliance'})}"></svg></span><div><span class="meta" th:text="${category + ' · ' + location}">자동차 · 내 차</span><h3><a th:href="@{/items/{id}(id=${id})}" th:text="${name}">올 뉴 쏘렌토</a></h3></div><span class="badge" th:classappend="${status == '교체 임박' ? 'badge-warning' : 'badge-blue'}" th:text="${status}">교체 임박</span></div>
+    <div class="part-summary"><div class="row"><strong th:text="${part}">엔진오일 및 필터</strong><span class="due-label" th:text="${days}">D-5</span></div><p class="muted" th:text="${usage}">7,200km / 8,000km 사용</p><progress max="100" th:value="${progress}" th:attr="aria-label=${part + ' 사용률'}">90%</progress><div class="row meta"><span>현재 사용률</span><span th:text="${progress + '%'}">90%</span></div></div>
+    <div class="card-footer"><a class="text-link" th:href="@{/items/{id}(id=${id})}">관리 정보</a><a class="button button-soft button-sm" th:href="@{/history/new(itemId=${id})}"><svg th:replace="~{fragments/components :: icon('edit')}"></svg>교체 기록</a></div>
+</article>
+<section th:fragment="pageHeading(kicker, title, description)" class="page-heading"><div><p class="eyebrow" th:text="${kicker}">MY CARE SPACE</p><h1 th:text="${title}">일상의 관리를 한눈에.</h1><p class="muted" th:text="${description}">소중한 물건의 교체 시기를 놓치지 마세요.</p></div><a class="button button-primary" th:href="@{/items/new}"><svg th:replace="~{fragments/components :: icon('plus')}"></svg>새 물품 등록</a></section>
+<div th:fragment="sampleNotice" class="sample-notice" th:if="${previewData != false}"><span class="badge">미리보기</span><span>예시 데이터로 구성된 화면입니다. 실제 데이터는 Controller 연결 후 표시됩니다.</span></div>
+</body></html>
