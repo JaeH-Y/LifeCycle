@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/auth :: layout('아이디 찾기', ~{::content})}">
+<body><th:block th:fragment="content">
+    <p class="eyebrow">FIND YOUR ACCOUNT</p><h1>아이디가 기억나지 않나요?</h1><p class="auth-description">가입할 때 사용한 이름과 이메일을 입력해 주세요.</p>
+    <nav class="auth-tabs" aria-label="계정 찾기"><a th:href="@{/find-id}" aria-current="page">아이디 찾기</a><a th:href="@{/find-password}">비밀번호 찾기</a></nav>
+    <div class="form-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <form method="post" th:action="@{/find-id}" class="auth-form" data-account-form>
+        <div><label for="name">이름</label><input id="name" name="name" autocomplete="name" required maxlength="50" placeholder="가입한 이름을 입력해 주세요"></div>
+        <div><label for="email">이메일</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"><p class="field-hint">가입 시 등록한 이메일을 입력해 주세요.</p></div>
+        <button class="button button-primary auth-submit" type="submit">아이디 찾기</button>
+    </form>
+    <p class="service-note">계정 찾기 서비스는 준비 중이에요.</p>
+    <p class="auth-switch">아이디가 기억났나요? <a th:href="@{/login}">로그인으로 돌아가기</a></p>
+</th:block></body></html>

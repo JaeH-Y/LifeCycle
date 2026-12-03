@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:replace="~{layouts/auth :: layout('회원가입', ~{::content})}">
+<body><th:block th:fragment="content">
+    <p class="eyebrow">START YOUR CARE JOURNEY</p><h1>더 오래 쓰는 일상의 시작.</h1><p class="auth-description">나만의 관리 공간을 만들어 보세요.</p>
+    <div class="form-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <form method="post" th:action="@{/signup}" class="auth-form signup-form" data-account-form>
+        <div><label for="name">이름</label><input id="name" name="name" autocomplete="name" required maxlength="50" placeholder="이름을 입력해 주세요"></div>
+        <div><label for="username">아이디</label><input id="username" name="username" autocomplete="username" required minlength="4" maxlength="32" pattern="[A-Za-z0-9_]{4,32}" aria-describedby="username-hint" placeholder="사용할 아이디를 입력해 주세요" autocapitalize="none" spellcheck="false"><p class="field-hint" id="username-hint">영문, 숫자, 밑줄(_)을 조합한 4~32자</p></div>
+        <div><label for="email">이메일</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></div>
+        <div><label for="password">비밀번호</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="64" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,64}" aria-describedby="password-hint" placeholder="비밀번호를 입력해 주세요"><button type="button" data-password-toggle="password" aria-controls="password" aria-pressed="false">표시</button></div><p class="field-hint" id="password-hint">영문과 숫자를 포함한 8~64자</p></div>
+        <div><label for="password-confirm">비밀번호 확인</label><div class="password-field"><input id="password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" required minlength="8" maxlength="64" placeholder="비밀번호를 한 번 더 입력해 주세요" aria-describedby="confirm-hint"><button type="button" data-password-toggle="password-confirm" aria-controls="password-confirm" aria-pressed="false">표시</button></div><p class="field-hint" id="confirm-hint" aria-live="polite"></p></div>
+        <fieldset class="consent-group"><legend>가입 동의</legend><label><input type="checkbox" required name="ageConfirmed">만 14세 이상입니다. <span>(필수)</span></label><p class="field-hint">정식 서비스 개시 시 이용약관 및 개인정보 처리방침 동의가 추가됩니다.</p></fieldset>
+        <button class="button button-primary auth-submit" type="submit">회원가입</button>
+    </form>
+    <p class="service-note">회원가입 서비스는 준비 중이에요. 입력한 정보는 저장되지 않아요.</p>
+    <p class="auth-switch">이미 계정이 있으신가요? <a th:href="@{/login}">로그인</a></p>
+</th:block></body></html>

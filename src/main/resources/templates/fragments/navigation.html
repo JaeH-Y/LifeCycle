@@ -16,8 +16,4 @@
         <a class="account-link" th:href="@{/my-page}" th:attr="aria-current=${active == 'my-page' ? 'page' : null}"><span class="avatar" th:text="${not #strings.isEmpty(memberName) ? #strings.substring(memberName, 0, 1) : '나'}">나</span><span><strong th:text="${memberName ?: '나의 계정'}">나의 계정</strong><small>마이페이지 · 설정</small></span><svg class="icon"><use th:href="@{/images/icons.svg#settings}"></use></svg></a>
     </div>
 </aside>
-<header class="topbar" th:fragment="header(title)">
-    <div class="breadcrumb"><button class="icon-button menu-toggle" type="button" data-nav-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="메뉴 열기"><svg class="icon"><use th:href="@{/images/icons.svg#menu}"></use></svg></button><span>내 워크스페이스</span><span class="breadcrumb-divider">/</span><strong th:text="${title}">홈</strong></div>
-    <div class="topbar-actions"><span class="workspace-label">MY LIFE, BETTER CARED FOR</span><a class="icon-button" th:href="@{/parts(status='due')}" aria-label="교체 예정 물품 확인"><svg class="icon"><use th:href="@{/images/icons.svg#bell}"></use></svg></a><a class="avatar avatar-small" th:href="@{/my-page}" aria-label="마이페이지">나</a></div>
-</header>
 </body></html>

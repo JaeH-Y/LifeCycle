@@ -63,6 +63,33 @@ class TemplateRenderingTests {
     }
 
     @Test
+    void accountPagesRenderWithPublicNavigationAndPostForms() throws Exception {
+        var pages = Map.of("home/login", "login", "member/find-id", "find-id",
+                "member/find-password", "find-password", "member/signup", "signup");
+        for (var page : pages.entrySet()) {
+            var html = render(page.getKey(), Map.of());
+            assertTrue(html.contains("id=\"main-content\""), page.getKey());
+            assertTrue(html.contains("/css/pages/auth.css"), page.getKey());
+            assertTrue(html.contains("method=\"post\" action=\"/" + page.getValue() + "\""), page.getKey());
+            assertFalse(html.contains("id=\"app-sidebar\""), page.getKey());
+            assertFalse(html.contains("th:replace="), page.getKey());
+            assertEquals(1, html.split("<!DOCTYPE html>", -1).length - 1, page.getKey());
+            var previewRoot = System.getenv("UI_PREVIEW_DIR");
+            if (previewRoot != null) {
+                var output = Path.of(previewRoot).resolve(page.getValue() + "/index.html");
+                Files.createDirectories(output.getParent());
+                Files.writeString(output, html);
+            }
+        }
+        var signup = render("member/signup", Map.of());
+        assertTrue(signup.contains("autocomplete=\"new-password\""));
+        assertTrue(signup.contains("name=\"passwordConfirm\""));
+        var error = render("member/find-id", Map.of("errorMessage", "<script>bad</script>"));
+        assertTrue(error.contains("&lt;script&gt;bad&lt;/script&gt;"));
+        assertFalse(error.contains("<script>bad</script>"));
+    }
+
+    @Test
     void homeRendersControllerDataAndEscapesUserContent() {
         var item = Map.<String, Object>of("id", "7", "category", "자동차", "name", "<script>alert(1)</script>",
                 "location", "차고", "part", "타이어", "status", "관리 중", "days", "D-30", "progress", 40, "usage", "사용 중");

@@ -10,4 +10,9 @@ public class HomeController {
     public String getMain() {
         return "home/index";
     }
+
+    @GetMapping("/login")
+    public String getLogin() {
+        return "home/login";
+    }
 }

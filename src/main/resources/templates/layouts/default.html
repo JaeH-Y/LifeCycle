@@ -14,11 +14,11 @@
 <div class="app-shell">
     <aside th:replace="~{fragments/navigation :: sidebar(${active})}"></aside>
     <div class="workspace">
-        <header th:replace="~{fragments/navigation :: header(${title})}"></header>
+        <header th:replace="~{fragments/header :: header(${title})}"></header>
         <main id="main-content" class="page-content" tabindex="-1">
             <th:block th:replace="${content}"></th:block>
         </main>
-        <footer class="app-footer"><span>CycleCare</span> 소중한 물건과 더 오래 함께.</footer>
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
     </div>
 </div>
 <script defer th:src="@{/js/common/layout.js}"></script>

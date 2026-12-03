@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#4255d4">
+    <meta name="robots" content="noindex, nofollow">
+    <title th:text="${title} + ' · 싸이클케어'">싸이클케어</title>
+    <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/pages/auth.css}">
+    <script defer th:src="@{/js/pages/auth.js}"></script>
+</head>
+<body class="auth-body">
+<a class="skip-link" href="#main-content">본문 바로가기</a>
+<div class="auth-shell">
+    <aside class="auth-story" aria-label="싸이클케어 소개">
+        <a class="brand" th:href="@{/}"><span class="brand-mark">c<span>c</span></span><span>싸이클케어<small>CYCLECARE</small></span></a>
+        <div class="story-copy"><p class="eyebrow">A LITTLE CARE, EVERY DAY</p><h2>좋아하는 물건과<br>더 오래, 함께.</h2><p>잊기 쉬운 교체 주기부터 작은 관리 기록까지.<br>일상을 돌보는 습관, 싸이클케어에서 시작하세요.</p></div>
+        <div class="care-scene" aria-hidden="true">
+            <div class="scene-orbit"></div><div class="scene-orbit orbit-inner"></div>
+            <span class="scene-spark">✦</span>
+            <div class="scene-card"><span class="scene-card-icon">↻</span><span>우리 집 공기청정기<strong>필터 교체 완료</strong></span><span class="scene-check">✓</span></div>
+            <div class="scene-note"><span class="note-dot"></span>작은 관리가 쌓이는 중<span>+1</span></div>
+        </div>
+        <p class="story-footer">MY LIFE, BETTER CARED FOR</p>
+    </aside>
+    <div class="auth-workspace">
+        <header th:replace="~{fragments/header :: authHeader}"></header>
+        <main id="main-content" class="auth-main" tabindex="-1"><div class="auth-card"><th:block th:replace="${content}"></th:block></div></main>
+        <footer th:replace="~{fragments/footer :: authFooter}"></footer>
+    </div>
+</div>
+</body>
+</html>
